@@ -40,7 +40,6 @@ Value* LoweringEngine::lower(ASTNode* node, ExprUse use)
         if (!var->init_)
             return alloca;
 
-        // Initializer lists already perform their stores.
         if (isa<InitListExpr>(var->init_)) {
             lower(var->init_);
             return nullptr;
@@ -384,7 +383,6 @@ Value* LoweringEngine::get_value(ReferenceExpr* ref)
         return it->second;
 
     fatal_error("variable not found during lowering");
-    return nullptr;
 }
 
 void LoweringEngine::push_loop_context(BasicBlock* preheader, BasicBlock* header, BasicBlock* body, BasicBlock* end)

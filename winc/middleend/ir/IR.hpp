@@ -235,7 +235,7 @@ struct Branch : Instruction
 
 struct Phi : Value
 {
-    Alloca* alloca_;
+    Alloca* alloca_; // alloca might be gone after promotion
     small_vector<std::pair<Value*, BasicBlock*>, 2> operands_;
 
     Phi(Alloca* alloca) :
@@ -246,7 +246,7 @@ struct Phi : Value
 
 struct Const : Value
 {
-    std::variant<int64_t, double, std::string> data_;
+    std::variant<uint64_t, int64_t, double, char, std::string> data_;
 
     Const(auto data) :
         Value{ValueKind::Const, nullptr, std::format("{}", data), nullptr},
@@ -344,7 +344,7 @@ public:
     }
 
 private:
-    using const_variant = std::variant<int64_t, double, char, std::string>;
+    using const_variant = std::variant<uint64_t, int64_t, double, char, std::string>;
 
     std::unordered_map<const_variant, std::unique_ptr<Const>> pool_;
 };

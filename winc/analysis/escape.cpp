@@ -36,9 +36,7 @@ bool escapes_via(Value* value, Value* target, std::unordered_set<Value*>& visite
         }
     }
 
-    else {
-        return false;
-    }
+    return false;
 }
 
 bool escapes(Alloca* alloca)

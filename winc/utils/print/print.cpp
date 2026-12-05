@@ -520,7 +520,7 @@ void print(IRProgram& program)
         std::print("define @{}({}) -> ({}) ", function->name_, get_arg_list_str(function), type_to_str(cast<FunctionType>(function->type_)->return_type_));
         std::cout << "{\n";
         for (const auto& block : function->blocks_) {
-            std::println("{:<30}{}", block->name_ + ":", get_pred_list_str(block));
+            std::println("{:<33}{}", block->name_ + ":", get_pred_list_str(block));
             for (const auto& inst : block->instructions_) {
                 std::println("  {}", ir_value_to_str(inst.get()));
             }

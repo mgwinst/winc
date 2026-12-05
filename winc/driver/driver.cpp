@@ -24,6 +24,7 @@ void print_winc_help()
       [-ir]  -> dump IR
       [-opt] -> dump optimized IR
       [-mir] -> dump machine IR
+      [-time] -> compiler pass times
       [-h]   -> help
     )";
 
